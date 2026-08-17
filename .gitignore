@@ -1,0 +1,23 @@
+# Secrets
+.env
+
+# Donnees personnelles (CV, notes de contexte, historique d'entretiens)
+documents/*
+!documents/.gitkeep
+sessions/*
+!sessions/.gitkeep
+
+# Config utilisateur locale (peut contenir des reglages sensibles)
+~/.interview-assistant/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Modeles Whisper local telecharges
+.cache/

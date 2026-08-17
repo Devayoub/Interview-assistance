@@ -1,0 +1,32 @@
+audio:
+  source_device: null # auto-détecté (prompt interactif) ou choisi via --device
+  chunk_duration_seconds: 4 # utilisé uniquement par le backend STT local (whisper_local)
+
+stt:
+  provider: deepgram # deepgram | whisper_local
+  language: fr # ou en, selon l'entretien
+
+llm:
+  provider: openai
+  model: gpt-4o
+  max_context_messages: 10
+  auto_answer: true # false = mode silencieux (transcript only, pas d'appel LLM)
+  question_detection_fallback:
+    true # appel LLM (modele ci-dessous) sur les segments non
+    # detectes par la regex (src/question_detection/detector.py) :
+    # rattrape les demandes indirectes ("j'aimerais que tu...")
+  question_detection_model: gpt-4o-mini
+
+ui:
+  overlay_position: top-right # top-right | top-left | bottom-right | bottom-left
+  always_on_top: true
+  font_size: 14
+  opacity: 0.6
+
+hotkeys:
+  toggle_overlay: "<ctrl>+<shift>+h"
+  analyze_screen: "<ctrl>+<shift>+q"
+
+storage:
+  documents_dir: ~/.interview-assistant/documents
+  sessions_dir: ~/.interview-assistant/sessions

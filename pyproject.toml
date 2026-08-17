@@ -1,0 +1,45 @@
+[project]
+name = "interview-assistant"
+version = "0.1.0"
+description = "Assistant IA personnel pour entretiens - capture audio, transcription temps reel, suggestions de reponses via LLM"
+requires-python = ">=3.11"
+readme = "README.md"
+dependencies = [
+    "openai>=1.50.0",
+    "deepgram-sdk>=7.0.0",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0.0",
+    "pynput>=1.7.6",
+    "python-docx>=1.1.0",
+]
+
+[project.optional-dependencies]
+# STT 100% local (v2), evite la dependance reseau pour la transcription.
+# La capture audio elle-meme (src/audio/capture.py) passe par `parec`
+# (paquet systeme pulseaudio-utils) et ne depend d'aucun paquet pip.
+whisper-local = [
+    "faster-whisper>=1.0.0",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+interview-assistant = "src.main:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+# PyGObject (GTK3) n'est volontairement PAS dans les dependances pip :
+# sur Ubuntu il doit venir des paquets systeme (voir README) pour etre lie
+# a la bonne version de GTK3 installee sur la machine. Un `pip install`
+# de PyGObject dans un venv isole sans --system-site-packages ne verra
+# pas les typelibs GTK installes par apt.
+#
+# GTK3 plutot que GTK4 : l'overlay a besoin de Gtk.Window.set_keep_above(),
+# retire de l'API publique GTK4 (Wayland empeche un client de s'imposer
+# au-dessus des autres fenetres). GTK3 reste le seul des deux a exposer ce
+# controle nativement - voir src/ui/overlay.py pour le detail.
